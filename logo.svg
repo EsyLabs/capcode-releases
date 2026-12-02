@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="#1d2023"/>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="none" stroke="#3cc79a" stroke-width="24"/>
+  <text x="512" y="500" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="270" fill="#f6f5f1" letter-spacing="10">CAP</text>
+  <rect x="322" y="556" width="380" height="26" rx="13" fill="#3cc79a"/>
+  <text x="512" y="770" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="170" fill="#3cc79a" letter-spacing="14">CODE</text>
+</svg>
