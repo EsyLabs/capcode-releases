@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือติดตั้ง CAP CODE · Install guide</title>
+<meta name="description" content="วิธีติดตั้งและเริ่มใช้ CAP CODE บน Mac และ Windows ทีละขั้น · Step-by-step install guide for Mac and Windows">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f6f5f1; --sheet:#fff; --ink:#1d2023; --muted:#5f6468; --line:#dedbd3; --green:#0f8a68; --green-soft:#e3f3ed; --amber:#9a5b00; --amber-soft:#fbf0dc; --mono:"IBM Plex Mono", Menlo, monospace; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#141618; --sheet:#1c1f22; --ink:#ebe9e3; --muted:#a2a8ad; --line:#2d3236; --green:#3cc79a; --green-soft:#16302a; --amber:#f0b24a; --amber-soft:#33270f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.75 "IBM Plex Sans Thai","Noto Sans Thai",-apple-system,system-ui,sans-serif; }
+  a { color:var(--green); } :focus-visible { outline:3px solid var(--green); outline-offset:3px; border-radius:6px; }
+  .wrap { max-width:780px; margin:0 auto; padding:40px 24px 80px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; } .brand img { width:36px; height:36px; } .brand b { font-family:var(--mono); font-weight:500; }
+  .lang { display:inline-flex; padding:4px; gap:4px; border:1px solid var(--line); border-radius:11px; background:var(--sheet); }
+  .lang button { font:inherit; font-size:13.5px; border:0; background:transparent; color:var(--muted); padding:5px 14px; border-radius:8px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  h1 { font-size:clamp(23px,4vw,32px); line-height:1.35; margin:26px 0 8px; }
+  h2 { font-size:20px; line-height:1.45; margin:44px 0 10px; padding-top:14px; border-top:2px solid var(--ink); }
+  h3 { font-size:16px; margin:22px 0 4px; }
+  .lede { color:var(--muted); font-size:15.5px; margin:0; }
+  nav.toc { margin:24px 0 0; padding:14px 18px; background:var(--sheet); border:1px solid var(--line); border-radius:14px; }
+  nav.toc ol { margin:6px 0 0; padding-left:22px; } nav.toc li { margin:2px 0; }
+  ol.steps { padding-left:24px; } ol.steps > li { margin:8px 0; padding-left:4px; }
+  .calm { background:var(--green-soft); border-radius:12px; padding:12px 16px; margin:12px 0; }
+  .calm b:first-child { display:block; }
+  .note { background:var(--amber-soft); border-radius:12px; padding:12px 16px; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; margin:10px 0; font-size:13.5px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; } th { font-weight:600; }
+  code, kbd { font-family:var(--mono); font-size:12.5px; background:var(--sheet); border:1px solid var(--line); border-radius:6px; padding:0 5px; }
+  .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; padding:8px 16px; border-radius:10px; font-weight:600; font-size:14px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0b1a14; } }
+  footer { margin-top:56px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); padding-top:16px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="logo.svg" alt="CAP CODE"><b>CAP CODE</b></a>
+    <div class="lang" role="group" aria-label="ภาษา / Language">
+      <button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+<!-- ============================== ภาษาไทย ============================== -->
+<article lang="th" id="th">
+  <h1>คู่มือติดตั้งและเริ่มใช้ CAP CODE</h1>
+  <p class="lede">อ่านทีละขั้นได้เลย ทุกข้อความเตือนที่อาจเจอ มีบอกไว้ว่าหมายถึงอะไรและต้องกดตรงไหน — ไม่ต้องกังวล</p>
+  <nav class="toc" aria-label="สารบัญ"><b>ในหน้านี้</b><ol>
+    <li><a href="#th-what">CAP CODE คืออะไร (และไม่ใช่อะไร)</a></li>
+    <li><a href="#th-need">ต้องมีอะไรบ้าง</a></li>
+    <li><a href="#th-mac">ติดตั้งบน Mac</a></li>
+    <li><a href="#th-win">ติดตั้งบน Windows</a></li>
+    <li><a href="#th-first">เปิดครั้งแรก: ตั้งค่า 5 ขั้น</a></li>
+    <li><a href="#th-local">AI ในเครื่อง (Local AI)</a></li>
+    <li><a href="#th-msgs">ข้อความที่อาจเจอ แต่ไม่ต้องตกใจ</a></li>
+    <li><a href="#th-beta">ผู้ทดสอบรุ่นแรก 100 คน และการแจ้งปัญหา</a></li>
+    <li><a href="#th-update">อัปเดต, ลิขสิทธิ์ และการถอนการติดตั้ง</a></li>
+  </ol></nav>
+
+  <h2 id="th-what">1. CAP CODE คืออะไร (และไม่ใช่อะไร)</h2>
+  <p><b>CAP CODE เป็นตัวกลาง</b> ที่ช่วยเชื่อม AI ที่คุณมีอยู่แล้ว (เช่น Claude Code, Codex ของ ChatGPT, Antigravity, OpenCode) ให้ทำงานด้วยกันได้ง่าย ๆ จากหน้าจอเดียว</p>
+  <ul>
+    <li><b>สั่งงานง่าย:</b> พิมพ์สิ่งที่อยากได้เป็นภาษาปกติ แล้ว CAP CODE ส่งงานให้ AI</li>
+    <li><b>เลือกโมเดลให้อัตโนมัติ:</b> ดูความยากของงาน โควต้าที่เหลือ และผลงานจริงที่ผ่านมา แล้วแนะนำ AI/โมเดลที่เหมาะ หรือให้เริ่มเองเลย</li>
+    <li><b>งานรันต่อเนื่อง:</b> AI ตัวไหนโควต้าหมดกลางงาน ระบบส่งต่อให้อีกตัว พร้อมบอกว่าทำถึงไหนแล้ว</li>
+    <li><b>ถามก่อนเปลี่ยน เมื่อ AI ทำได้ไม่ดี:</b> ผลงานไม่ผ่านการตรวจ หรือโควต้าใกล้หมด ระบบเสนอให้ลองใหม่ ใช้โมเดลที่เก่งขึ้น หรือสลับตัว ตามที่คุณอนุญาต</li>
+    <li><b>รวมโปรเจกต์จาก AI ทุกตัวให้เอง:</b> ค้นโปรเจกต์ที่เคยทำกับ Claude Code และ Codex มาแสดง กดเพิ่มแล้วทำต่อจากเดิมได้</li>
+    <li><b>สั่งงานจากมือถือ:</b> สแกน QR ครั้งเดียวก็จับคู่ได้ ดูงาน ตอบคำถาม สั่งงานต่อจากมือถือ (เปิดเมื่อต้องการ)</li>
+    <li><b>เรียนรู้ไปพร้อมคุณ:</b> จำว่า AI/โมเดลไหนทำงานสำเร็จบนเครื่องคุณ และจดการตัดสินใจกับบทเรียนของแต่ละโปรเจกต์ให้ AI ตัวต่อไปรู้</li>
+    <li><b>เห็นภาพรวม:</b> โควต้าที่เหลือ งานที่กำลังทำ และงานที่รอคุณ อยู่ในที่เดียว</li>
+  </ul>
+  <div class="note"><b>CAP CODE ไม่ได้ขาย AI</b> — คุณใช้บัญชีและแพ็กเกจ AI ของคุณเอง CAP CODE ไม่เก็บค่า AI เพิ่ม และทำงานบนเครื่องของคุณ ข้อมูลงานไม่ถูกส่งไปที่เซิร์ฟเวอร์ของเรา</div>
+
+  <h2 id="th-need">2. ต้องมีอะไรบ้าง</h2>
+  <table>
+    <tr><th>รายการ</th><th>รายละเอียด</th></tr>
+    <tr><td>เครื่อง</td><td>Mac (macOS 10.15 ขึ้นไป — ชิป Apple หรือ Intel) หรือ Windows 10/11 แบบ 64 บิต</td></tr>
+    <tr><td>AI อย่างน้อย 1 ตัว</td><td>เช่น Claude Code (ใช้กับแพ็กเกจ Claude) หรือ Codex (ใช้กับแพ็กเกจ ChatGPT) — ถ้ายังไม่มี ขั้นตั้งค่าในแอปจะพาติดตั้งและล็อกอินให้<br>OpenCode มีโมเดลฟรีให้ลองได้โดยไม่ต้องสมัคร</td></tr>
+    <tr><td>อินเทอร์เน็ต</td><td>ใช้ตอน AI ทำงาน (AI ในเครื่องไม่ต้องใช้)</td></tr>
+    <tr><td>สิทธิ์ผู้ดูแลระบบ</td><td>ไม่ต้องใช้ ติดตั้งเฉพาะบัญชีผู้ใช้ของคุณ</td></tr>
+  </table>
+  <p><a class="btn" href="./">ไปหน้าดาวน์โหลด</a> — หน้าเว็บเลือกไฟล์ให้ตรงกับเครื่องคุณเอง</p>
+
+  <h2 id="th-mac">3. ติดตั้งบน Mac</h2>
+  <ol class="steps">
+    <li>ดาวน์โหลดไฟล์ <code>CAPCODE_mac-apple.dmg</code> (ชิป Apple: M1–M4) หรือ <code>CAPCODE_mac-intel.dmg</code> (Intel)<br><small>ไม่แน่ใจ? กดเมนู  มุมซ้ายบน → <b>เกี่ยวกับ Mac เครื่องนี้</b> → ดูบรรทัด <b>ชิป</b></small></li>
+    <li>ดับเบิลคลิกไฟล์ .dmg → หน้าต่างจะมีไอคอน CAP CODE กับโฟลเดอร์ Applications → <b>ลาก CAP CODE ไปวางที่ Applications</b></li>
+    <li>เปิด <b>Applications</b> แล้วดับเบิลคลิก <b>CAP CODE</b></li>
+  </ol>
+  <div class="calm"><b>ถ้าขึ้นว่า "ไม่ได้เปิด CAP CODE / Apple ไม่สามารถตรวจสอบได้ว่าไม่มีมัลแวร์"</b>
+    นี่เป็นเรื่องปกติของแอปที่ยังไม่ได้ซื้อใบรับรองจาก Apple ไม่ได้แปลว่ามีไวรัส ทำตามนี้ครั้งเดียว:
+    <ol class="steps"><li>กด <b>เสร็จสิ้น</b> (อย่ากดย้ายไปถังขยะ)</li>
+      <li>เปิด <b>การตั้งค่าระบบ</b> → <b>ความเป็นส่วนตัวและความปลอดภัย</b> → เลื่อนลงล่างสุด</li>
+      <li>จะเห็น "CAP CODE ถูกบล็อก…" → กด <b>เปิดต่อไป</b> → ใส่รหัสผ่านเครื่อง → กด <b>เปิด</b></li></ol>
+    macOS 14 หรือเก่ากว่า ทำได้สั้นกว่า: <b>คลิกขวา</b> ที่ CAP CODE → <b>เปิด</b> → <b>เปิด</b></div>
+  <div class="calm"><b>ถ้าขึ้นว่า "CAP CODE เสียหาย ไม่สามารถเปิดได้"</b> ปกติไม่ควรเกิด ให้ลบแอปออกจาก Applications แล้วดาวน์โหลดไฟล์ .dmg ใหม่ (ไฟล์อาจโหลดมาไม่ครบ) ถ้ายังเป็นอยู่ แจ้งเราได้</div>
+
+  <h2 id="th-win">4. ติดตั้งบน Windows</h2>
+  <ol class="steps">
+    <li>ดาวน์โหลด <code>CAPCODE_windows-x64-setup.exe</code></li>
+    <li>ดับเบิลคลิกไฟล์</li>
+  </ol>
+  <div class="calm"><b>ถ้าขึ้นหน้าจอสีฟ้า "Windows protected your PC"</b>
+    Windows แสดงหน้านี้กับโปรแกรมใหม่ที่ยังไม่ได้ซื้อใบรับรอง ไม่ใช่ไวรัส:
+    <ol class="steps"><li>กดข้อความ <b>More info</b> (ข้อมูลเพิ่มเติม)</li><li>กดปุ่ม <b>Run anyway</b> (เรียกใช้ต่อไป)</li></ol></div>
+  <ol class="steps" start="3">
+    <li>ตัวติดตั้งจะถามภาษา (ไทย/English) → กด <b>Next / ถัดไป</b> จนจบ → <b>Finish</b></li>
+    <li>เปิด <b>CAP CODE</b> จากเมนู Start</li>
+  </ol>
+  <div class="calm"><b>ถ้า Windows Security / โปรแกรมป้องกันไวรัสขอสแกน</b> ปล่อยให้สแกนได้เลย ใช้เวลาไม่กี่วินาที</div>
+
+  <h2 id="th-first">5. เปิดครั้งแรก: ตั้งค่า 5 ขั้น</h2>
+  <p>แอปจะพาตั้งค่าทีละขั้น กด "ข้าม" ได้ในขั้นที่ยังไม่พร้อม แล้วกลับมาตั้งทีหลังที่เมนู <b>ตั้งค่า</b></p>
+  <ol class="steps">
+    <li><b>เชื่อมต่อ AI</b> — แอปตรวจว่าเครื่องมี AI ตัวไหนบ้าง ตัวไหนยังไม่ได้ล็อกอิน กดปุ่ม <b>ล็อกอิน</b> แล้วทำตามที่ขึ้นในหน้าต่าง Terminal (เบราว์เซอร์จะเปิดให้ล็อกอินบัญชี AI ของคุณ)</li>
+    <li><b>ค่าใช้จ่าย</b> — ค่าเริ่มต้นคือ <b>ไม่ใช้ API ที่คิดเงินเพิ่ม</b> ใช้แค่แพ็กเกจที่คุณจ่ายอยู่แล้ว แนะนำให้คงไว้</li>
+    <li><b>เมื่อโควต้าใกล้หมด</b> — เลือกว่าจะให้สลับไป AI ตัวอื่นเองอัตโนมัติ หรือถามคุณก่อน</li>
+    <li><b>อีเมลที่ใช้บ่อย</b> — ไม่บังคับ ใช้ช่วยกรอกฟอร์มตอนให้ AI ใช้เบราว์เซอร์ (ระบบถามคุณทุกครั้งก่อนกรอก)</li>
+    <li><b>โปรเจกต์แรก</b> — เลือกโฟลเดอร์งานของคุณ หลังจากนั้นไปที่ <b>แชทสั่งงาน</b> แล้วพิมพ์สิ่งที่อยากได้ได้เลย</li>
+  </ol>
+
+  <h2 id="th-local">6. AI ในเครื่อง (Local AI)</h2>
+  <p>ถ้าอยากใช้ AI ที่รันบนเครื่องตัวเอง (ไม่ต้องใช้อินเทอร์เน็ต ไม่ใช้โควต้า) ติดตั้งเองได้ เช่น <a href="https://ollama.com" rel="noopener">Ollama</a>, llama.cpp หรือ MLX (Mac ชิป Apple)</p>
+  <ul>
+    <li><b>ตอนนี้ CAP CODE ทำได้:</b> ตรวจพบ AI ในเครื่องที่ติดตั้งไว้ และบอกความพร้อมของเครื่อง (RAM, การ์ดจอ) ที่เมนู <b>ตั้งค่า → AI ในเครื่อง</b></li>
+    <li><b>กำลังพัฒนา:</b> การส่งงานให้ AI ในเครื่องทำแทนตัวออนไลน์ — จะมาในเวอร์ชันถัดไป และแอปจะแจ้งอัปเดตให้เอง</li>
+  </ul>
+  <div class="note">การดาวน์โหลดโมเดลใช้พื้นที่หลาย GB — เลือกโมเดลที่เครื่องรับไหว (หน้าในแอปช่วยบอกได้)</div>
+
+  <h2 id="th-msgs">7. ข้อความที่อาจเจอ แต่ไม่ต้องตกใจ</h2>
+  <table>
+    <tr><th>ข้อความ / สิ่งที่เห็น</th><th>หมายถึง</th><th>ให้กด</th></tr>
+    <tr><td>Mac: "CAP CODE ต้องการเข้าถึงไฟล์ในโฟลเดอร์ เอกสาร/เดสก์ท็อป/ดาวน์โหลด"</td><td>ตอนเลือกโฟลเดอร์โปรเจกต์ แอปต้องอ่าน/เขียนไฟล์งานในโฟลเดอร์นั้น</td><td><b>อนุญาต</b></td></tr>
+    <tr><td>Mac: "CAP CODE ต้องการส่งการแจ้งเตือน"</td><td>แจ้งเมื่องานเสร็จหรือรอคุณ</td><td><b>อนุญาต</b> (ไม่บังคับ)</td></tr>
+    <tr><td>ไฟร์วอลล์: "อนุญาตการเชื่อมต่อเข้า?"</td><td>ขึ้นเฉพาะตอนเปิด "ใช้งานผ่านมือถือ"</td><td><b>อนุญาต</b> เฉพาะเครือข่ายส่วนตัว — ถ้าไม่ได้ใช้มือถือ กดปฏิเสธได้</td></tr>
+    <tr><td>หน้าต่าง Terminal เด้งขึ้นตอนล็อกอิน AI</td><td>เป็นวิธีล็อกอินของ AI นั้นเอง</td><td>ทำตามที่เขียนในหน้าต่าง แล้วปิดได้</td></tr>
+    <tr><td>"ไม่ทราบโควต้า"</td><td>AI ตัวนั้นไม่เปิดเผยตัวเลขโควต้า หรือยังไม่ได้อ่านรอบใหม่</td><td>ไม่ต้องทำอะไร — หรือกด "อัปเดตโควต้าตอนนี้" ที่หน้าโควต้า</td></tr>
+    <tr><td>"รอคุณเลือก" ที่งาน</td><td>ระบบเสนอ AI ที่เหมาะแล้ว รอให้คุณกดเริ่ม</td><td>กด <b>เริ่มด้วยตัวนี้</b> หรือเลือกตัวอื่น</td></tr>
+    <tr><td>"ทดลอง 14 วัน" มุมขวาบน</td><td>จำนวนวันทดลองใช้ฟรีที่เหลือ</td><td>ไม่ต้องทำอะไร — ซื้อคีย์เมื่อพร้อม</td></tr>
+    <tr><td>"Orchestrator exited" / หน้าว่าง</td><td>ส่วนประมวลผลของแอปหยุด (เช่น พอร์ต 4317 ถูกโปรแกรมอื่นใช้)</td><td>ปิดแอปแล้วเปิดใหม่ ถ้ายังเป็น แจ้งเรา</td></tr>
+  </table>
+
+  <h2 id="th-beta">8. ผู้ทดสอบรุ่นแรก 100 คน และการแจ้งปัญหา</h2>
+  <p><b>ผู้ใช้ 100 คนแรกคือทีมทดสอบรุ่นแรกของ CAP CODE</b> — ใช้งานจริงตามปกติ แล้วบอกเราเมื่อเจออะไรติดขัด ข้อความไม่ชัด AI สลับตัวไม่ถูก หรืออยากได้ฟีเจอร์ไหนเพิ่ม ทุกเรื่องช่วยให้เราพัฒนาได้ดีขึ้น</p>
+  <ol class="steps">
+    <li>ในแอป กดไอคอน <b>แจ้งปัญหา / ข้อเสนอแนะ</b> ที่แถบซ้าย (หรือ ตั้งค่า → เขียนถึงเรา)</li>
+    <li>เลือกเรื่อง (ปัญหา / ข้อเสนอแนะ / คำถาม) ใส่หัวข้อและรายละเอียด</li>
+    <li>ดูตัวอย่างข้อความก่อนส่ง — ข้อมูลระบบที่แนบไม่มีชื่อไฟล์ ชื่อโปรเจกต์ คีย์ หรือข้อความแชท</li>
+    <li>กด <b>ส่งผ่าน GitHub</b> (ต้องมีบัญชี GitHub ฟรี ข้อความจะเปิดเผยสาธารณะ) หรือ <b>คัดลอกข้อความ</b> ไปส่งทางช่องทางที่คุณซื้อคีย์</li>
+  </ol>
+
+  <h2 id="th-update">9. อัปเดต, ลิขสิทธิ์ และการถอนการติดตั้ง</h2>
+  <h3>อัปเดต</h3><p>มีเวอร์ชันใหม่ แอปจะถาม "อัปเดตเลย / ไว้ทีหลัง" กดอัปเดตแล้วแอปจะพักงานที่ทำอยู่อย่างปลอดภัย ติดตั้ง แล้วเปิดใหม่ให้เอง</p>
+  <h3>ลิขสิทธิ์</h3><p>ทดลองฟรี 14 วัน · ซื้อแล้วส่ง <b>รหัสเครื่อง</b> (ตั้งค่า → ลิขสิทธิ์) เพื่อรับคีย์ · จ่ายล่วงหน้า ไม่ตัดเงินอัตโนมัติ</p>
+  <h3>ถอนการติดตั้ง</h3>
+  <ul><li><b>Mac:</b> ลาก CAP CODE จาก Applications ไปถังขยะ · ข้อมูลงานของ CAP CODE อยู่ที่โฟลเดอร์ <code>~/.capcode</code> (ลบได้ถ้าไม่ใช้แล้ว — ไฟล์งานในโปรเจกต์ของคุณไม่ถูกแตะ)</li>
+      <li><b>Windows:</b> การตั้งค่า → แอป → CAP CODE → ถอนการติดตั้ง · ข้อมูลอยู่ที่ <code>%USERPROFILE%\.capcode</code></li></ul>
+</article>
+
+<!-- ============================== English ============================== -->
+<article lang="en" id="en" hidden>
+  <h1>Install and start using CAP CODE</h1>
+  <p class="lede">Follow it step by step. Every warning you may see is listed with what it means and what to click — nothing to worry about.</p>
+  <nav class="toc" aria-label="Contents"><b>On this page</b><ol>
+    <li><a href="#en-what">What CAP CODE is (and is not)</a></li>
+    <li><a href="#en-need">What you need</a></li>
+    <li><a href="#en-mac">Install on Mac</a></li>
+    <li><a href="#en-win">Install on Windows</a></li>
+    <li><a href="#en-first">First launch: 5 setup steps</a></li>
+    <li><a href="#en-local">Local AI</a></li>
+    <li><a href="#en-msgs">Messages you may see — don't panic</a></li>
+    <li><a href="#en-beta">The first 100 testers and reporting problems</a></li>
+    <li><a href="#en-update">Updates, licence and uninstalling</a></li>
+  </ol></nav>
+
+  <h2 id="en-what">1. What CAP CODE is (and is not)</h2>
+  <p><b>CAP CODE is a go-between</b> that connects the AI tools you already have (such as Claude Code, Codex from ChatGPT, Antigravity, OpenCode) so they work together easily from one screen.</p>
+  <ul>
+    <li><b>Easy to direct:</b> describe what you want in plain words and CAP CODE hands it to an AI.</li>
+    <li><b>Automatic model choice:</b> weighs the job's difficulty, quota left and past real results, then suggests the right AI and model — or just starts.</li>
+    <li><b>Work keeps going:</b> if an AI runs out of quota mid-task, the work moves to another with a note on how far it got.</li>
+    <li><b>Asks before switching when an AI underperforms:</b> if results fail the check or quota runs low, it offers a retry, a stronger model or another AI — as you allow.</li>
+    <li><b>Brings in your projects from every AI:</b> finds projects you worked on with Claude Code and Codex; add one and continue where you left off.</li>
+    <li><b>Work from your phone:</b> pair once with a QR code, then follow work, answer questions and give new tasks from your phone (turn on when you want).</li>
+    <li><b>Learns with you:</b> remembers which AI and model actually succeed on your computer, and keeps each project's decisions and lessons for the next AI.</li>
+    <li><b>One overview:</b> quota left, running work and what waits for you, in one place.</li>
+  </ul>
+  <div class="note"><b>CAP CODE does not sell AI.</b> You use your own AI accounts and plans; CAP CODE adds no AI charges and runs on your computer — your work is not sent to our servers.</div>
+
+  <h2 id="en-need">2. What you need</h2>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td>Computer</td><td>Mac (macOS 10.15 or later — Apple chip or Intel) or Windows 10/11, 64-bit</td></tr>
+    <tr><td>At least one AI</td><td>e.g. Claude Code (with a Claude plan) or Codex (with a ChatGPT plan). If you have none yet, the in-app setup walks you through installing and signing in.<br>OpenCode has free models you can try without an account.</td></tr>
+    <tr><td>Internet</td><td>Needed while online AIs work (not for local AI)</td></tr>
+    <tr><td>Admin rights</td><td>Not needed — installs for your user account only</td></tr>
+  </table>
+  <p><a class="btn" href="./">Go to downloads</a> — the page picks the right file for your computer.</p>
+
+  <h2 id="en-mac">3. Install on Mac</h2>
+  <ol class="steps">
+    <li>Download <code>CAPCODE_mac-apple.dmg</code> (Apple chip: M1–M4) or <code>CAPCODE_mac-intel.dmg</code> (Intel).<br><small>Not sure? Apple menu  → <b>About This Mac</b> → look at <b>Chip</b>.</small></li>
+    <li>Double-click the .dmg → a window shows CAP CODE and the Applications folder → <b>drag CAP CODE onto Applications</b>.</li>
+    <li>Open <b>Applications</b> and double-click <b>CAP CODE</b>.</li>
+  </ol>
+  <div class="calm"><b>If you see "CAP CODE Not Opened / Apple could not verify it is free of malware"</b>
+    This is normal for apps without a paid Apple certificate — it does not mean there is a virus. Do this once:
+    <ol class="steps"><li>Click <b>Done</b> (not Move to Trash).</li>
+      <li>Open <b>System Settings</b> → <b>Privacy &amp; Security</b> → scroll to the bottom.</li>
+      <li>You'll see "CAP CODE was blocked…" → click <b>Open Anyway</b> → enter your Mac password → click <b>Open</b>.</li></ol>
+    On macOS 14 or older it's shorter: <b>right-click</b> CAP CODE → <b>Open</b> → <b>Open</b>.</div>
+  <div class="calm"><b>If you see "CAP CODE is damaged and can't be opened"</b> This shouldn't happen. Delete the app from Applications and download the .dmg again (the download may be incomplete). If it persists, tell us.</div>
+
+  <h2 id="en-win">4. Install on Windows</h2>
+  <ol class="steps"><li>Download <code>CAPCODE_windows-x64-setup.exe</code>.</li><li>Double-click it.</li></ol>
+  <div class="calm"><b>If a blue "Windows protected your PC" screen appears</b>
+    Windows shows this for new programs without a paid certificate — it is not a virus:
+    <ol class="steps"><li>Click <b>More info</b>.</li><li>Click <b>Run anyway</b>.</li></ol></div>
+  <ol class="steps" start="3"><li>Choose a language (ไทย/English) → <b>Next</b> until the end → <b>Finish</b>.</li><li>Open <b>CAP CODE</b> from the Start menu.</li></ol>
+  <div class="calm"><b>If Windows Security or your antivirus wants to scan it</b> — let it; it takes a few seconds.</div>
+
+  <h2 id="en-first">5. First launch: 5 setup steps</h2>
+  <p>The app guides you step by step. You can "Skip" anything not ready yet and finish it later under <b>Settings</b>.</p>
+  <ol class="steps">
+    <li><b>Connect AI</b> — the app checks which AIs are on your computer. For any not signed in, click <b>Sign in</b> and follow the Terminal window (your browser opens to sign in to that AI account).</li>
+    <li><b>Costs</b> — by default <b>no pay-per-use API</b> is used, only plans you already pay for. We recommend keeping it.</li>
+    <li><b>When quota runs low</b> — switch to another AI automatically, or ask you first.</li>
+    <li><b>Your e-mails</b> — optional; helps fill forms when an AI uses the browser (it always asks you before filling).</li>
+    <li><b>First project</b> — choose your work folder. Then open <b>Chat</b> and type what you want.</li>
+  </ol>
+
+  <h2 id="en-local">6. Local AI</h2>
+  <p>To use AI that runs on your own computer (no internet, no quota), install it yourself, e.g. <a href="https://ollama.com" rel="noopener">Ollama</a>, llama.cpp or MLX (Apple-chip Macs).</p>
+  <ul>
+    <li><b>Today CAP CODE can:</b> detect installed local AI and show how ready your machine is (RAM, graphics card) under <b>Settings → Local AI</b>.</li>
+    <li><b>In development:</b> sending work to a local AI instead of an online one — coming in a later version; the app will tell you when it updates.</li>
+  </ul>
+  <div class="note">Models are several GB — pick one your computer can handle (the in-app page helps).</div>
+
+  <h2 id="en-msgs">7. Messages you may see — don't panic</h2>
+  <table>
+    <tr><th>Message / what you see</th><th>Means</th><th>Click</th></tr>
+    <tr><td>Mac: "CAP CODE would like to access files in your Documents / Desktop / Downloads folder"</td><td>When you pick a project folder, the app needs to read and write your work files there</td><td><b>Allow</b></td></tr>
+    <tr><td>Mac: "CAP CODE would like to send notifications"</td><td>Tells you when work is done or waiting for you</td><td><b>Allow</b> (optional)</td></tr>
+    <tr><td>Firewall: "Allow incoming connections?"</td><td>Only appears when you turn on "Use from phone"</td><td><b>Allow</b> on private networks only — if you don't use your phone, you can deny</td></tr>
+    <tr><td>A Terminal window pops up while signing in to an AI</td><td>That AI's own sign-in method</td><td>Follow it, then close it</td></tr>
+    <tr><td>"Quota unknown"</td><td>That AI doesn't publish its quota, or a new window hasn't been read yet</td><td>Nothing — or "Update quota now" on the Quota page</td></tr>
+    <tr><td>A task says "Waiting for you"</td><td>An AI has been suggested; it waits for you to start</td><td><b>Start with this</b>, or pick another</td></tr>
+    <tr><td>"Trial 14 d" top right</td><td>Free trial days left</td><td>Nothing — buy a key when ready</td></tr>
+    <tr><td>"Orchestrator exited" / blank window</td><td>The app's engine stopped (e.g. port 4317 used by another program)</td><td>Quit and reopen; if it continues, tell us</td></tr>
+  </table>
+
+  <h2 id="en-beta">8. The first 100 testers and reporting problems</h2>
+  <p><b>The first 100 users are CAP CODE's early test team.</b> Use it as usual and tell us whenever something gets stuck, a message is unclear, an AI switches wrongly, or you want a new feature. Every report helps us improve.</p>
+  <ol class="steps">
+    <li>In the app, click <b>Report a problem</b> in the left bar (or Settings → Write to us).</li>
+    <li>Choose the type (problem / suggestion / question), add a title and details.</li>
+    <li>Check the preview — attached system details never include file or project names, keys or chat text.</li>
+    <li>Click <b>Send via GitHub</b> (needs a free GitHub account; the text becomes public) or <b>Copy the text</b> and send it the way you bought your key.</li>
+  </ol>
+
+  <h2 id="en-update">9. Updates, licence and uninstalling</h2>
+  <h3>Updates</h3><p>When a new version is out, the app asks "Update now / Later". Updating safely pauses running work, installs, and reopens the app.</p>
+  <h3>Licence</h3><p>14-day free trial · after buying, send your <b>device code</b> (Settings → Licence) to receive a key · prepaid, nothing renews automatically.</p>
+  <h3>Uninstall</h3>
+  <ul><li><b>Mac:</b> drag CAP CODE from Applications to the Trash · CAP CODE's own data is in <code>~/.capcode</code> (delete it if you no longer need it — your project files are never touched)</li>
+      <li><b>Windows:</b> Settings → Apps → CAP CODE → Uninstall · data in <code>%USERPROFILE%\.capcode</code></li></ul>
+</article>
+
+  <footer><span lang="th">CAP CODE ทำงานบนเครื่องของคุณ · ชื่อและโลโก้ของบริการ AI เป็นของเจ้าของแต่ละราย</span><span lang="en" hidden>CAP CODE runs on your computer · AI service names and logos belong to their owners</span> · <a href="./">ดาวน์โหลด / Download</a></footer>
+</div>
+<script>
+(() => {
+  const set = (l) => {
+    document.documentElement.lang = l;
+    document.getElementById('th').hidden = l !== 'th'; document.getElementById('en').hidden = l !== 'en';
+    document.querySelectorAll('footer [lang]').forEach(s => { s.hidden = s.lang !== l; });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    try { localStorage.setItem('capcode.guide.lang', l); } catch {}
+  };
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('capcode.guide.lang'); } catch {}
+  const hash = location.hash.startsWith('#en') ? 'en' : location.hash.startsWith('#th') ? 'th' : null;
+  set(q === 'en' || q === 'th' ? q : hash ?? saved ?? (/^th\b/i.test(navigator.language) ? 'th' : 'en'));
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+})();
+</script>
+</body>
+</html>
