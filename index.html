@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ดาวน์โหลด CAP CODE — สั่งงาน AI หลายตัวจากที่เดียว</title>
-<meta name="description" content="ดาวน์โหลด CAP CODE สำหรับ Mac (ชิป Apple / Intel) และ Windows ทดลองใช้ฟรี 14 วัน">
+<title>Download CAP CODE — run many AI coders from one place</title>
+<meta name="description" content="Download CAP CODE for Mac (Apple chip / Intel) and Windows. Free 14-day trial.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="alternate" hreflang="th" href="th.html">
+<script>try { if (localStorage.getItem('capcode.guide.lang') === 'th' && !/[?&]lang=en/.test(location.search)) location.replace('th.html' + location.hash); } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -83,117 +85,159 @@
   .nb { white-space: nowrap; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .detect.wait .dot { animation: none; } }
+  .show { margin-top: 34px; }
+  .show .main, .show .grid a { display: block; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s, border-color .18s; }
+  .show .main:hover, .show .grid a:hover { transform: translateY(-2px); border-color: var(--green); }
+  .show .bar { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .show .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .show img { display: block; width: 100%; height: auto; }
+  .show .cap { padding: 10px 14px 12px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .show .cap b { display: block; color: var(--ink); font-size: 14.5px; }
+  .show .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .show .grid img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  @media (max-width: 560px) { .show .grid { grid-template-columns: 1fr; } }
+  .brand { flex-wrap: wrap; }
+  .langsw { margin-left: auto; display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
+  .langsw a { font-size: 13.5px; padding: 4px 12px; border-radius: 7px; color: var(--muted); text-decoration: none; }
+  .langsw a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="brand"><img src="logo.svg" alt="CAP CODE"><b>CONNECT · ADAPT · PERFORM</b></div>
-    <h1>สั่งงาน AI หลายตัว<span class="nb">จากที่เดียว</span><br>ตัวไหน<span class="nb">โควต้าหมด</span> <span class="nb">อีกตัวรับงานต่อ</span></h1>
-    <p class="lede">CAP CODE ใช้ AI ที่คุณสมัครไว้อยู่แล้ว (Claude, Codex และตัวอื่น) ทำงานบนเครื่องคุณเอง ข้อมูลไม่ถูกส่งไปที่อื่น ทดลองใช้ฟรี 14 วัน</p>
+    <div class="brand"><img src="logo.svg" alt="CAP CODE"><b>CONNECT · ADAPT · PERFORM</b>
+      <nav class="langsw" aria-label="Language"><a href="./" aria-current="page" data-setlang="en">English</a><a href="th.html" lang="th" data-setlang="th">ไทย</a></nav></div>
+    <h1>Run many AI coders <span class="nb">from one place.</span><br>One runs out of quota, <span class="nb">another takes over.</span></h1>
+    <p class="lede">CAP CODE uses the AI plans you already pay for (Claude, Codex and others) and runs on your own computer. Your work is not sent anywhere else. Free 14-day trial.</p>
 
     <div class="get" aria-live="polite">
-      <div class="detect wait" id="detect"><span class="dot" aria-hidden="true"></span><span id="detect-text">กำลังตรวจเครื่องของคุณและเวอร์ชันล่าสุด…</span></div>
-      <a class="primary" id="primary" href="#all" aria-disabled="true"><span><span id="p-title">กำลังเตรียมลิงก์ดาวน์โหลด…</span><small id="p-sub">&nbsp;</small></span><span class="arrow" aria-hidden="true">↓</span></a>
-      <p class="chip-help" id="chip-help" hidden>ไม่แน่ใจว่า Mac เป็นชิปอะไร? กดเมนู  มุมซ้ายบน → <b>เกี่ยวกับ Mac เครื่องนี้</b> ดูบรรทัด <b>ชิป</b> ถ้าเขียน Apple M1, M2, M3 หรือ M4 ใช้ชิป Apple ถ้าเขียน Intel ใช้ตัว Intel</p>
+      <div class="detect wait" id="detect"><span class="dot" aria-hidden="true"></span><span id="detect-text">Checking your computer and the latest version…</span></div>
+      <a class="primary" id="primary" href="#all" aria-disabled="true"><span><span id="p-title">Preparing the download link…</span><small id="p-sub">&nbsp;</small></span><span class="arrow" aria-hidden="true">↓</span></a>
+      <p class="chip-help" id="chip-help" hidden>Not sure which chip your Mac has? Click the  menu at the top left → <b>About This Mac</b> and look at <b>Chip</b>. Apple M1, M2, M3 or M4 means Apple chip; Intel means Intel.</p>
       <p class="note" id="state-note" hidden></p>
-      <div class="others" id="all"><span>ไฟล์ทั้งหมด:</span>
-        <a data-file="CAPCODE_mac-apple.dmg" href="#">Mac ชิป Apple</a>
+      <div class="others" id="all"><span>All files:</span>
+        <a data-file="CAPCODE_mac-apple.dmg" href="#">Mac Apple chip</a>
         <a data-file="CAPCODE_mac-intel.dmg" href="#">Mac Intel</a>
         <a data-file="CAPCODE_windows-x64-setup.exe" href="#">Windows 10/11</a>
-        <a id="rel-link" href="https://github.com/EsyLabs/capcode-releases/releases">เวอร์ชันก่อนหน้า</a>
+        <a id="rel-link" href="https://github.com/EsyLabs/capcode-releases/releases">Earlier versions</a>
       </div>
-      <p class="chip-help"><a href="guide.html">คู่มือติดตั้งอย่างละเอียด — ไทย / English</a> · ทุกข้อความที่อาจเจอ และต้องกดตรงไหน</p>
+      <p class="chip-help"><a href="guide.html?lang=en">Full install guide (English / ไทย)</a> · every message you may see, and what to click</p>
     </div>
   </header>
 
+  <section class="show" aria-labelledby="show-h">
+    <h2 id="show-h">See the real app</h2>
+    <p class="sub">Screenshots from CAP CODE, not retouched · click a picture to see it full size</p>
+    <a class="main" href="shots/en-command.jpg"><div class="bar"><i></i><i></i><i></i></div>
+      <img src="shots/en-command.jpg" width="1600" height="1000" alt="Control center: 4 AIs ready, quota left, and work waiting for you">
+      <div class="cap"><b>Control center: everything on one page</b>Which AI is ready, how much quota is left, what is waiting for you. It warns before a quota runs out and hands the work to another AI.</div></a>
+    <div class="grid">
+      <a href="shots/en-newtask.jpg"><img src="shots/en-newtask.jpg" width="1600" height="1000" loading="lazy" alt="New task form"><div class="cap"><b>Ask like you would ask a person</b>Describe the job; it suggests the right AI and says why</div></a>
+      <a href="shots/en-optimize.jpg"><img src="shots/en-optimize.jpg" width="1600" height="1000" loading="lazy" alt="Nitro page with on vs off charts"><div class="cap"><b>⚡ Nitro shows its results</b>On vs off charts, per project</div></a>
+      <a href="shots/en-mobile.jpg"><img src="shots/en-mobile.jpg" width="780" height="1100" loading="lazy" style="object-position:center top" alt="CAP CODE on a phone"><div class="cap"><b>Work from your phone</b>Pair once with a QR code, then follow and run tasks</div></a>
+    </div>
+  </section>
+
   <section aria-labelledby="first-h">
-    <h2 id="first-h">เปิดครั้งแรก: ระบบจะเตือน ให้กดอนุญาตครั้งเดียว</h2>
-    <p class="sub">ตัวติดตั้งยังไม่ได้ซื้อใบรับรองจาก Apple/Microsoft ระบบจึงถามก่อนเปิดครั้งแรก หลังจากนั้นเปิดได้ตามปกติ และอัปเดตเวอร์ชันใหม่ให้เองในแอป</p>
-    <div class="tabs" role="tablist" aria-label="ระบบของคุณ">
+    <h2 id="first-h">First launch: allow it once</h2>
+    <p class="sub">The installer is not yet signed with an Apple/Microsoft certificate, so your system asks before the first launch. After that it opens normally and updates itself inside the app.</p>
+    <div class="tabs" role="tablist" aria-label="Your system">
       <button role="tab" id="tab-mac" aria-controls="guide-mac" aria-selected="true">Mac</button>
       <button role="tab" id="tab-win" aria-controls="guide-win" aria-selected="false" tabindex="-1">Windows</button>
     </div>
 
     <div role="tabpanel" id="guide-mac" aria-labelledby="tab-mac">
       <ol class="steps">
-        <li><b>เปิดไฟล์ .dmg ที่ดาวน์โหลด แล้วลาก CAP CODE ไปใส่โฟลเดอร์ Applications</b>
-          <p>หน้าต่างจะมีไอคอน CAP CODE กับโฟลเดอร์ Applications อยู่คู่กัน ลากจากซ้ายไปขวา</p></li>
-        <li><b>เปิด CAP CODE จาก Applications — จะขึ้นข้อความเตือน ให้กด "เสร็จสิ้น"</b>
-          <div class="shot" role="img" aria-label="ภาพประกอบ: หน้าต่างเตือนของ Mac ปุ่มเสร็จสิ้นถูกเน้นไว้">
-            <span class="t">ไม่ได้เปิด "CAP CODE"</span>Apple ไม่สามารถตรวจสอบได้ว่า "CAP CODE" ไม่มีมัลแวร์…
-            <div class="row"><span class="b">ย้ายไปที่ถังขยะ</span><span class="b hit">เสร็จสิ้น</span></div></div>
-          <div class="shot-cap">ภาพประกอบ — ข้อความจริงอาจต่างเล็กน้อยตามรุ่น macOS</div></li>
-        <li><b>เปิด การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย แล้วเลื่อนลงล่างสุด กด "เปิดต่อไป"</b>
-          <div class="shot" role="img" aria-label="ภาพประกอบ: หน้าความเป็นส่วนตัวและความปลอดภัย ปุ่มเปิดต่อไปถูกเน้นไว้">
-            <span class="t">ความปลอดภัย</span>"CAP CODE" ถูกบล็อกไม่ให้ใช้เนื่องจากไม่ได้มาจากนักพัฒนาที่ระบุตัวได้
-            <div class="row"><span class="b hit">เปิดต่อไป</span></div></div>
-          <p>ใส่รหัสผ่านเครื่อง แล้วกด <b>เปิด</b> อีกครั้ง — ทำแค่ครั้งแรกครั้งเดียว</p></li>
-        <li><b>เสร็จแล้ว</b><p>macOS 14 หรือเก่ากว่า: ทำแบบสั้นได้ — คลิกขวาที่ CAP CODE → <b>เปิด</b> → <b>เปิด</b></p></li>
+        <li><b>Open the downloaded .dmg and drag CAP CODE into Applications</b>
+          <p>The window shows the CAP CODE icon next to the Applications folder. Drag from left to right.</p></li>
+        <li><b>Open CAP CODE from Applications. A warning appears: click "Done"</b>
+          <div class="shot" role="img" aria-label="Illustration: the Mac warning with the Done button highlighted">
+            <span class="t">"CAP CODE" Not Opened</span>Apple could not verify "CAP CODE" is free of malware…
+            <div class="row"><span class="b">Move to Trash</span><span class="b hit">Done</span></div></div>
+          <div class="shot-cap">Illustration. The exact wording may differ slightly between macOS versions.</div></li>
+        <li><b>Open System Settings → Privacy &amp; Security, scroll to the bottom and click "Open Anyway"</b>
+          <div class="shot" role="img" aria-label="Illustration: Privacy and Security with the Open Anyway button highlighted">
+            <span class="t">Security</span>"CAP CODE" was blocked to protect your Mac.
+            <div class="row"><span class="b hit">Open Anyway</span></div></div>
+          <p>Enter your Mac password, then click <b>Open</b> again. You only do this the first time.</p></li>
+        <li><b>Done</b><p>macOS 14 or older has a shortcut: right-click CAP CODE → <b>Open</b> → <b>Open</b>.</p></li>
       </ol>
     </div>
 
     <div role="tabpanel" id="guide-win" aria-labelledby="tab-win" hidden>
       <ol class="steps">
-        <li><b>ดับเบิลคลิก CAPCODE_windows-x64-setup.exe</b><p>ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ติดตั้งให้เฉพาะบัญชีของคุณ</p></li>
-        <li><b>ถ้าขึ้นหน้าจอสีฟ้า "Windows protected your PC" ให้กด "More info"</b>
-          <div class="shot win" role="img" aria-label="ภาพประกอบ: หน้าจอเตือนของ Windows ลิงก์ More info ถูกเน้นไว้">
+        <li><b>Double-click CAPCODE_windows-x64-setup.exe</b><p>No administrator rights needed; it installs for your account only.</p></li>
+        <li><b>If a blue "Windows protected your PC" screen appears, click "More info"</b>
+          <div class="shot win" role="img" aria-label="Illustration: the Windows warning with More info highlighted">
             <span class="t">Windows protected your PC</span>Microsoft Defender SmartScreen prevented an unrecognized app from starting…<br><span class="lnk hit">More info</span>
             <div class="row"><span class="b">Don't run</span></div></div>
-          <div class="shot-cap">ภาพประกอบ</div></li>
-        <li><b>กด "Run anyway"</b>
-          <div class="shot win" role="img" aria-label="ภาพประกอบ: ปุ่ม Run anyway ถูกเน้นไว้">
+          <div class="shot-cap">Illustration</div></li>
+        <li><b>Click "Run anyway"</b>
+          <div class="shot win" role="img" aria-label="Illustration: the Run anyway button highlighted">
             <span class="t">Windows protected your PC</span>App: CAPCODE_windows-x64-setup.exe<br>Publisher: Unknown publisher
             <div class="row"><span class="b hit">Run anyway</span><span class="b">Don't run</span></div></div></li>
-        <li><b>ทำตามตัวติดตั้งจนจบ แล้วเปิด CAP CODE จากเมนู Start</b></li>
+        <li><b>Finish the installer, then open CAP CODE from the Start menu</b></li>
       </ol>
     </div>
   </section>
 
   <section aria-labelledby="feat-h">
-    <h2 id="feat-h">ทำอะไรให้คุณได้บ้าง</h2>
-    <p class="sub">CAP CODE เป็นตัวกลางที่เชื่อม AI ที่คุณมีอยู่แล้วให้ทำงานร่วมกัน — ไม่ขาย AI ไม่เก็บค่า AI เพิ่ม และทำงานบนเครื่องของคุณ</p>
+    <h2 id="feat-h">What it does for you</h2>
+    <p class="sub">CAP CODE connects the AIs you already have so they work together. It does not sell AI, adds no AI charges, and runs on your computer.</p>
     <div class="feats">
-      <div><b>เลือกโมเดลให้อัตโนมัติ</b><span>ดูความยากของงาน โควต้าที่เหลือ และผลงานจริงที่ผ่านมา แล้วแนะนำ AI และโมเดลที่เหมาะ — หรือให้เริ่มเองเลยก็ได้</span></div>
-      <div><b>งานรันต่อเนื่อง</b><span>AI ตัวไหนโควต้าหมดกลางงาน ระบบส่งต่อให้อีกตัว พร้อมบอกว่าทำถึงไหนแล้ว</span></div>
-      <div><b>ถามก่อนเปลี่ยน เมื่อ AI ทำได้ไม่ดี</b><span>ผลงานไม่ผ่านการตรวจ หรือโควต้าใกล้หมด ระบบเสนอให้ลองใหม่ ใช้โมเดลที่เก่งขึ้น หรือสลับตัว — ตามที่คุณอนุญาต</span></div>
-      <div><b>รวมโปรเจกต์จาก AI ทุกตัวให้เอง</b><span>ค้นโปรเจกต์ที่คุณเคยทำกับ Claude Code และ Codex มาแสดงให้ กดเพิ่มแล้วทำต่อจากเดิมได้ทันที</span></div>
-      <div><b>สั่งงานจากมือถือ</b><span>สแกน QR ครั้งเดียวก็จับคู่ได้ ดูงาน ตอบคำถาม และสั่งงานต่อได้จากมือถือ (เปิดใช้เมื่อคุณต้องการ)</span></div>
-      <div><b>เรียนรู้ไปพร้อมคุณ</b><span>จำว่า AI และโมเดลไหนทำงานสำเร็จบนเครื่องคุณ จดการตัดสินใจและบทเรียนของแต่ละโปรเจกต์ ให้ AI ตัวต่อไปรู้เรื่องเดิม</span></div>
+      <div><b>Picks the model for you</b><span>Looks at how hard the task is, the quota left and real past results, then suggests the right AI and model. Or let it start right away.</span></div>
+      <div><b>Work keeps running</b><span>When an AI runs out of quota mid-task, another one takes over and is told how far the work got.</span></div>
+      <div><b>Asks before switching</b><span>If the work fails its check or a quota is nearly gone, it offers to retry, use a stronger model or switch AI, as you allow.</span></div>
+      <div><b>Brings in your projects</b><span>Finds the projects you worked on with Claude Code and Codex; add one and carry on where you left off.</span></div>
+      <div><b>Work from your phone</b><span>Pair once with a QR code, then follow tasks, answer questions and start new ones from your phone (only when you switch it on).</span></div>
+      <div><b>Learns with you</b><span>Remembers which AI and model succeeded on your computer and keeps each project's decisions and lessons, so the next AI knows the story.</span></div>
     </div>
   </section>
 
+  <section aria-labelledby="nitro-h">
+    <h2 id="nitro-h">⚡ Nitro: same quota, more work done</h2>
+    <p class="sub">A resource manager that picks the right model for each task, writes lean but complete code, and has a second AI check critical work before it is done · <b>every feature free for the 14-day trial</b></p>
+    <div class="feats">
+      <div><b>35% fewer tokens</b><span>Measured on 18 real Claude runs of everyday coding tasks, Nitro on vs off</span></div>
+      <div><b>23% faster</b><span>The same tasks, 3 runs per task on each side</span></div>
+      <div><b>Same quality, 9/9</b><span>Checked against criteria the AI never saw; both sides passed equally</span></div>
+    </div>
+    <p class="sub" style="margin-top:10px">These numbers are for coding work; results on your computer depend on your tasks · For 3D, video and music work it puts quality first and keeps the code complete · When the trial ends without a licence, the app still works fully, just without Nitro · <a href="guide.html?lang=en#en-nitro">More in the guide</a></p>
+  </section>
+
   <section aria-labelledby="beta-h">
-    <h2 id="beta-h">ผู้ใช้ 100 คนแรก = ทีมทดสอบรุ่นแรก</h2>
-    <p class="sub">เรากำลังพัฒนาต่อเนื่อง — ผู้ใช้ 100 คนแรกช่วยเราได้มาก: ใช้งานตามปกติ แล้วกด <b>แจ้งปัญหา / ข้อเสนอแนะ</b> ในแอปเมื่อเจออะไรติดขัดหรืออยากได้อะไรเพิ่ม</p>
+    <h2 id="beta-h">The first 100 users are our early testers</h2>
+    <p class="sub">We keep improving CAP CODE, and the first 100 users help a lot: use it as usual and press <b>Report a problem / Suggest</b> in the app when something gets in your way or you want something more.</p>
   </section>
 
   <section aria-labelledby="how-h">
-    <h2 id="how-h">หลังติดตั้ง</h2>
+    <h2 id="how-h">After installing</h2>
     <div class="facts">
-      <div><b>ทดลองฟรี 14 วัน</b><span>ใช้ได้ครบทุกอย่าง ไม่ต้องใส่บัตร</span></div>
-      <div><b>ซื้อแล้วใช้ต่อ</b><span>ส่ง "รหัสเครื่อง" จากหน้า ตั้งค่า → ลิขสิทธิ์ มาขอคีย์ จ่ายล่วงหน้า ไม่ตัดเงินอัตโนมัติ</span></div>
-      <div><b>อัปเดตเอง</b><span>มีเวอร์ชันใหม่ แอปจะถามก่อน กด "อัปเดตเลย" ได้ทันที</span></div>
-      <div><b>ใช้ AI ของคุณเอง</b><span>เชื่อมกับบัญชี Claude / ChatGPT ที่มีอยู่ ไม่มีค่า AI เพิ่มจาก CAP CODE</span></div>
-      <div><b>AI ในเครื่อง</b><span>ตรวจพบ Ollama / llama.cpp / MLX ที่ติดตั้งไว้ และบอกความพร้อมของเครื่อง · การส่งงานให้ AI ในเครื่องกำลังพัฒนา</span></div>
+      <div><b>Free for 14 days</b><span>Everything works, no card needed</span></div>
+      <div><b>Keep using it</b><span>Send the "device code" from Settings → Licence to get a key. Prepaid, no automatic charges.</span></div>
+      <div><b>Updates itself</b><span>When a new version is out the app asks first; press "Update now"</span></div>
+      <div><b>Your own AI</b><span>Uses your existing Claude / ChatGPT accounts; CAP CODE adds no AI charges</span></div>
+      <div><b>Local AI</b><span>Finds Ollama / llama.cpp / MLX if installed and checks your computer is ready · sending work to local AI is in development</span></div>
     </div>
   </section>
 
   <footer>
-    CAP CODE ทำงานบนเครื่องของคุณ · แอปดาวน์โหลดเพียง "รายการแบนคีย์" วันละครั้งและเช็กเวอร์ชันใหม่ ไม่ส่งข้อมูลงานหรือข้อมูลส่วนตัวออกไป ·
-    ชื่อและโลโก้ของบริการ AI เป็นของเจ้าของแต่ละราย
+    CAP CODE runs on your computer · the app only downloads the key ban list once a day and checks for new versions; it sends out no work or personal data ·
+    AI service names and logos belong to their owners
   </footer>
 </div>
-
 <script>
 (() => {
   const REPO = 'EsyLabs/capcode-releases';
   const dl = (f) => `https://github.com/${REPO}/releases/latest/download/${f}`;
   const FILES = {
-    'mac-apple': { file: 'CAPCODE_mac-apple.dmg', title: 'ดาวน์โหลดสำหรับ Mac (ชิป Apple)', sub: 'M1, M2, M3, M4 · macOS 10.15 ขึ้นไป' },
-    'mac-intel': { file: 'CAPCODE_mac-intel.dmg', title: 'ดาวน์โหลดสำหรับ Mac (Intel)', sub: 'Mac รุ่นที่ใช้ชิป Intel · macOS 10.15 ขึ้นไป' },
-    'windows':   { file: 'CAPCODE_windows-x64-setup.exe', title: 'ดาวน์โหลดสำหรับ Windows', sub: 'Windows 10 / 11 (64 บิต)' },
+    'mac-apple': { file: 'CAPCODE_mac-apple.dmg', title: 'Download for Mac (Apple chip)', sub: 'M1, M2, M3, M4 · macOS 10.15 or later' },
+    'mac-intel': { file: 'CAPCODE_mac-intel.dmg', title: 'Download for Mac (Intel)', sub: 'Macs with an Intel chip · macOS 10.15 or later' },
+    'windows':   { file: 'CAPCODE_windows-x64-setup.exe', title: 'Download for Windows', sub: 'Windows 10 / 11 (64-bit)' },
   };
+
+  // ---- language: English at ./, Thai at th.html; remember the visitor's pick ----
+  document.querySelectorAll('[data-setlang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('capcode.guide.lang', a.dataset.setlang); } catch {} }));
   const $ = (id) => document.getElementById(id);
   document.querySelectorAll('[data-file]').forEach(a => { a.href = dl(a.dataset.file); });
 
@@ -225,8 +269,8 @@
 
   (async () => {
     const d = await detect();
-    let label = { mac: 'macOS', windows: 'Windows', ios: 'iPhone/iPad', mobile: 'มือถือ', other: 'ระบบอื่น' }[d.os];
-    if (d.os === 'mac') { label += d.arch === 'arm' ? ' · ชิป Apple' : ' · Intel'; if (!d.sure) label += ' (เดาไว้ — ตรวจได้ด้านล่าง)'; $('chip-help').hidden = d.sure; }
+    let label = { mac: 'macOS', windows: 'Windows', ios: 'iPhone/iPad', mobile: 'phone', other: 'another system' }[d.os];
+    if (d.os === 'mac') { label += d.arch === 'arm' ? ' · Apple chip' : ' · Intel'; if (!d.sure) label += ' (a guess, check below)'; $('chip-help').hidden = d.sure; }
     const key = d.os === 'windows' ? 'windows' : d.os === 'mac' ? (d.arch === 'arm' ? 'mac-apple' : 'mac-intel') : null;
     if (d.os === 'windows') { $('tab-win').click(); }
 
@@ -237,20 +281,20 @@
 
     const dt = $('detect'); dt.classList.remove('wait');
     if (rel === 'none') {
-      $('detect-text').textContent = `เครื่องนี้: ${label}`;
-      $('p-title').textContent = 'ยังไม่มีเวอร์ชันให้ดาวน์โหลด'; $('p-sub').textContent = 'กำลังเตรียมเวอร์ชันแรก — กลับมาใหม่เร็ว ๆ นี้';
+      $('detect-text').textContent = `This computer: ${label}`;
+      $('p-title').textContent = 'No version to download yet'; $('p-sub').textContent = 'The first version is on its way, please check back soon';
       document.querySelectorAll('[data-file]').forEach(a => { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); });
       return;
     }
     const sizes = {}; if (rel && rel.assets) for (const a of rel.assets) sizes[a.name] = a.size;
-    const ver = rel?.tag_name ? `${rel.tag_name} · ${new Date(rel.published_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}` : '';
-    $('detect-text').textContent = `เครื่องนี้: ${label}${ver ? ` · เวอร์ชันล่าสุด ${ver}` : ''}`;
+    const ver = rel?.tag_name ? `${rel.tag_name} · ${new Date(rel.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : '';
+    $('detect-text').textContent = `This computer: ${label}${ver ? ` · latest version ${ver}` : ''}`;
     if (key) { setPrimary(key); $('p-sub').textContent += mb(sizes[FILES[key].file]); }
     else {
-      $('p-title').textContent = d.os === 'ios' || d.os === 'mobile' ? 'CAP CODE ติดตั้งบน Mac หรือ Windows' : 'เลือกไฟล์ด้านล่างให้ตรงกับเครื่อง';
-      $('p-sub').textContent = d.os === 'ios' || d.os === 'mobile' ? 'เปิดหน้านี้บนคอมพิวเตอร์ แล้วกดดาวน์โหลด (ใช้มือถือสั่งงานได้หลังติดตั้งบนคอม)' : 'มีสำหรับ Mac และ Windows';
+      $('p-title').textContent = d.os === 'ios' || d.os === 'mobile' ? 'CAP CODE installs on Mac or Windows' : 'Pick the file below that matches your computer';
+      $('p-sub').textContent = d.os === 'ios' || d.os === 'mobile' ? 'Open this page on your computer and download there (you can use your phone after installing it on the computer)' : 'Available for Mac and Windows';
     }
-    if (failed) note('ตรวจเวอร์ชันล่าสุดไม่ได้ตอนนี้ (อินเทอร์เน็ตหรือ GitHub ขัดข้อง) — ปุ่มดาวน์โหลดยังใช้ได้ ถ้ากดไม่ได้ ให้เปิด "เวอร์ชันก่อนหน้า" เพื่อเลือกไฟล์เอง', true);
+    if (failed) note('Could not check the latest version right now (internet or GitHub problem). The download buttons still work; if one does not, open "Earlier versions" and pick the file yourself.', true);
   })();
 
   // ---- Mac / Windows guide tabs ----
