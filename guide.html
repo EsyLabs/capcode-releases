@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,12 +44,12 @@
   <div class="top">
     <a class="brand" href="./"><img src="logo.svg" alt="CAP CODE"><b>CAP CODE</b></a>
     <div class="lang" role="group" aria-label="ภาษา / Language">
-      <button type="button" data-lang="th" aria-pressed="false">ไทย</button><button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">English</button>
     </div>
   </div>
 
 <!-- ============================== ภาษาไทย ============================== -->
-<article lang="th" id="th" hidden>
+<article lang="th" id="th">
   <h1>คู่มือติดตั้งและเริ่มใช้ CAP CODE</h1>
   <p class="lede">อ่านทีละขั้นได้เลย ทุกข้อความเตือนที่อาจเจอ มีบอกไว้ว่าหมายถึงอะไรและต้องกดตรงไหน — ไม่ต้องกังวล</p>
   <nav class="toc" aria-label="สารบัญ"><b>ในหน้านี้</b><ol>
@@ -60,7 +60,6 @@
     <li><a href="#th-first">เปิดครั้งแรก: ตั้งค่า 5 ขั้น</a></li>
     <li><a href="#th-local">AI ในเครื่อง (Local AI)</a></li>
     <li><a href="#th-msgs">ข้อความที่อาจเจอ แต่ไม่ต้องตกใจ</a></li>
-    <li><a href="#th-nitro">⚡ Nitro: ประหยัดโควต้า เร็วขึ้น คุณภาพเท่าเดิม</a></li>
     <li><a href="#th-beta">ผู้ทดสอบรุ่นแรก 100 คน และการแจ้งปัญหา</a></li>
     <li><a href="#th-update">อัปเดต, ลิขสิทธิ์ และการถอนการติดตั้ง</a></li>
   </ol></nav>
@@ -148,27 +147,7 @@
     <tr><td>"Orchestrator exited" / หน้าว่าง</td><td>ส่วนประมวลผลของแอปหยุด (เช่น พอร์ต 4317 ถูกโปรแกรมอื่นใช้)</td><td>ปิดแอปแล้วเปิดใหม่ ถ้ายังเป็น แจ้งเรา</td></tr>
   </table>
 
-  <h2 id="th-nitro">8. ⚡ Nitro: ประหยัดโควต้า เร็วขึ้น คุณภาพเท่าเดิม</h2>
-  <p><b>Nitro คือตัวจัดการทรัพยากรของ CAP CODE</b> ช่วยให้โควต้า AI ที่คุณจ่ายอยู่ทำงานได้มากขึ้น:</p>
-  <ul>
-    <li><b>เลือกโมเดลให้พอดีงาน</b> งานง่ายใช้โมเดลเบา งานยากหรืองานสำคัญใช้โมเดลเก่ง</li>
-    <li><b>โค้ดกระชับแต่ครบ</b> บอก AI ให้แก้เท่าที่จำเป็น ไม่เพิ่มของที่ไม่ได้สั่ง แต่ไม่ตัดการตรวจข้อมูล การจัดการ error หรือความปลอดภัย</li>
-    <li><b>AI ตัวที่สองตรวจงานสำคัญ</b> งานเกี่ยวกับรหัสผ่าน เงิน หรือความปลอดภัย จะมี AI อีกตัวอ่านตรวจก่อนจบงาน (ตรวจอย่างเดียว ไม่แก้ไฟล์)</li>
-    <li><b>งานภาพและสื่อเน้นคุณภาพก่อน</b> งานออกแบบ 3 มิติ วิดีโอ หรือเพลง ระบบจะงดโค้ดกระชับให้เอง เพื่อให้ได้งานสวยที่สุด</li>
-  </ul>
-  <div class="note"><b>ผลที่วัดจริง</b> (5 ธ.ค. 2026): ให้ Claude ทำงานโค้ดทั่วไปชุดเดียวกัน เปิดและปิด Nitro ฝั่งละ 3 รอบต่องาน รวม 18 รอบ: <b>token น้อยลง 35% · เร็วขึ้น 23% · ผ่านเกณฑ์คุณภาพ 9/9 เท่ากัน</b> (ตรวจด้วยเกณฑ์ที่ AI ไม่เห็น) · ตัวเลขนี้เป็นของงานโค้ด งานภาพไม่ได้ประหยัดแบบนี้ และผลบนเครื่องคุณอาจต่างไปตามงาน</div>
-  <table>
-    <tr><th>สถานะ</th><th>Nitro</th></tr>
-    <tr><td>ช่วงทดลองฟรี 14 วัน</td><td><b>เปิดให้เองทุกฟีเจอร์</b> ไม่ต้องตั้งค่า</td></tr>
-    <tr><td>ซื้อสิทธิ์ใช้งานแล้ว</td><td>เปิดอยู่ กดปุ่ม <b>⚡ Nitro</b> ที่แถบบนเพื่อปิด/เปิดได้</td></tr>
-    <tr><td>หมดช่วงทดลองและยังไม่ซื้อ</td><td>ปิด แอปยังใช้งานได้ปกติครบทุกอย่าง แค่ไม่มีตัวช่วยประหยัด</td></tr>
-  </table>
-  <ul>
-    <li><b>ดูผลของ Nitro:</b> กดปุ่ม ⚡ Nitro ที่แถบบน จะเห็นกราฟเทียบเปิด vs ปิด ชี้ที่กราฟเพื่อดูว่าแต่ละโปรเจกต์ใช้ไปกี่ %</li>
-    <li><b>ตั้งค่าต่อโปรเจกต์:</b> หน้าโปรเจกต์ → กล่อง Nitro → เปิด/ปิดโค้ดกระชับ และเลือกให้ตรวจงาน "เฉพาะงานสำคัญ" (ค่าเริ่มต้น), "ทุกงาน" หรือ "ปิด" · การตรวจใช้โควต้าเพิ่ม 1 รอบต่องานที่ตรวจ</li>
-  </ul>
-
-  <h2 id="th-beta">9. ผู้ทดสอบรุ่นแรก 100 คน และการแจ้งปัญหา</h2>
+  <h2 id="th-beta">8. ผู้ทดสอบรุ่นแรก 100 คน และการแจ้งปัญหา</h2>
   <p><b>ผู้ใช้ 100 คนแรกคือทีมทดสอบรุ่นแรกของ CAP CODE</b> — ใช้งานจริงตามปกติ แล้วบอกเราเมื่อเจออะไรติดขัด ข้อความไม่ชัด AI สลับตัวไม่ถูก หรืออยากได้ฟีเจอร์ไหนเพิ่ม ทุกเรื่องช่วยให้เราพัฒนาได้ดีขึ้น</p>
   <ol class="steps">
     <li>ในแอป กดไอคอน <b>แจ้งปัญหา / ข้อเสนอแนะ</b> ที่แถบซ้าย (หรือ ตั้งค่า → เขียนถึงเรา)</li>
@@ -177,7 +156,7 @@
     <li>กด <b>ส่งผ่าน GitHub</b> (ต้องมีบัญชี GitHub ฟรี ข้อความจะเปิดเผยสาธารณะ) หรือ <b>คัดลอกข้อความ</b> ไปส่งทางช่องทางที่คุณซื้อคีย์</li>
   </ol>
 
-  <h2 id="th-update">10. อัปเดต, ลิขสิทธิ์ และการถอนการติดตั้ง</h2>
+  <h2 id="th-update">9. อัปเดต, ลิขสิทธิ์ และการถอนการติดตั้ง</h2>
   <h3>อัปเดต</h3><p>มีเวอร์ชันใหม่ แอปจะถาม "อัปเดตเลย / ไว้ทีหลัง" กดอัปเดตแล้วแอปจะพักงานที่ทำอยู่อย่างปลอดภัย ติดตั้ง แล้วเปิดใหม่ให้เอง</p>
   <h3>ซื้อ / ต่ออายุ (ไม่ต้องกรอกคีย์)</h3>
   <ol class="steps"><li>ในแอปไปที่ <b>ตั้งค่า → ลิขสิทธิ์ → ซื้อสิทธิ์ใช้งาน</b> (หรือ <b>ต่ออายุ</b>) แล้วเลือกแผน</li>
@@ -191,7 +170,7 @@
 </article>
 
 <!-- ============================== English ============================== -->
-<article lang="en" id="en">
+<article lang="en" id="en" hidden>
   <h1>Install and start using CAP CODE</h1>
   <p class="lede">Follow it step by step. Every warning you may see is listed with what it means and what to click — nothing to worry about.</p>
   <nav class="toc" aria-label="Contents"><b>On this page</b><ol>
@@ -202,7 +181,6 @@
     <li><a href="#en-first">First launch: 5 setup steps</a></li>
     <li><a href="#en-local">Local AI</a></li>
     <li><a href="#en-msgs">Messages you may see — don't panic</a></li>
-    <li><a href="#en-nitro">⚡ Nitro: save quota, finish faster, same quality</a></li>
     <li><a href="#en-beta">The first 100 testers and reporting problems</a></li>
     <li><a href="#en-update">Updates, licence and uninstalling</a></li>
   </ol></nav>
@@ -284,27 +262,7 @@
     <tr><td>"Orchestrator exited" / blank window</td><td>The app's engine stopped (e.g. port 4317 used by another program)</td><td>Quit and reopen; if it continues, tell us</td></tr>
   </table>
 
-  <h2 id="en-nitro">8. ⚡ Nitro: save quota, finish faster, same quality</h2>
-  <p><b>Nitro is CAP CODE's resource manager.</b> It makes the AI quota you already pay for go further:</p>
-  <ul>
-    <li><b>Picks the right model for each task:</b> light models for easy work, strong models for hard or critical work.</li>
-    <li><b>Lean, complete code:</b> tells the AI to make only the change needed and add nothing unasked, without cutting validation, error handling or security.</li>
-    <li><b>A second AI checks critical work:</b> tasks about passwords, money or security get a read-only review by another AI before they finish.</li>
-    <li><b>Visual and media work puts quality first:</b> for design, 3D, video or music, lean code is left out automatically for the best result.</li>
-  </ul>
-  <div class="note"><b>Measured</b> (5 Dec 2026): Claude ran the same everyday coding tasks with Nitro on and off, 3 runs per task each, 18 runs in all: <b>35% fewer tokens · 23% faster · quality 9/9 on both sides</b> (checked against criteria the AI never saw). These numbers are for coding work; visual work does not save like this, and results on your computer depend on your tasks.</div>
-  <table>
-    <tr><th>Status</th><th>Nitro</th></tr>
-    <tr><td>14-day free trial</td><td><b>On, every feature</b>, nothing to set up</td></tr>
-    <tr><td>Licence bought</td><td>On; tap <b>⚡ Nitro</b> in the top bar to switch it off or on</td></tr>
-    <tr><td>Trial over, no licence</td><td>Off; the app still works fully, just without the savings</td></tr>
-  </table>
-  <ul>
-    <li><b>See what Nitro did:</b> tap ⚡ Nitro in the top bar for on-vs-off charts; point at a chart to see each project's share.</li>
-    <li><b>Per project:</b> project page → Nitro box → lean code on/off, and review "critical work only" (default), "every task" or "off". A review uses one extra AI run of your quota.</li>
-  </ul>
-
-  <h2 id="en-beta">9. The first 100 testers and reporting problems</h2>
+  <h2 id="en-beta">8. The first 100 testers and reporting problems</h2>
   <p><b>The first 100 users are CAP CODE's early test team.</b> Use it as usual and tell us whenever something gets stuck, a message is unclear, an AI switches wrongly, or you want a new feature. Every report helps us improve.</p>
   <ol class="steps">
     <li>In the app, click <b>Report a problem</b> in the left bar (or Settings → Write to us).</li>
@@ -313,7 +271,7 @@
     <li>Click <b>Send via GitHub</b> (needs a free GitHub account; the text becomes public) or <b>Copy the text</b> and send it the way you bought your key.</li>
   </ol>
 
-  <h2 id="en-update">10. Updates, licence and uninstalling</h2>
+  <h2 id="en-update">9. Updates, licence and uninstalling</h2>
   <h3>Updates</h3><p>When a new version is out, the app asks "Update now / Later". Updating safely pauses running work, installs, and reopens the app.</p>
   <h3>Buy / renew (no key to type)</h3>
   <ol class="steps"><li>In the app open <b>Settings → Licence → Buy a licence</b> (or <b>Renew</b>) and choose a plan.</li>
@@ -332,7 +290,6 @@
 (() => {
   const set = (l) => {
     document.documentElement.lang = l;
-    const home = document.querySelector('a.brand'); if (home) home.href = l === 'th' ? 'th.html' : './';
     document.getElementById('th').hidden = l !== 'th'; document.getElementById('en').hidden = l !== 'en';
     document.querySelectorAll('footer [lang]').forEach(s => { s.hidden = s.lang !== l; });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
@@ -341,7 +298,7 @@
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('capcode.guide.lang'); } catch {}
   const hash = location.hash.startsWith('#en') ? 'en' : location.hash.startsWith('#th') ? 'th' : null;
-  set(q === 'en' || q === 'th' ? q : hash ?? saved ?? 'en');
+  set(q === 'en' || q === 'th' ? q : hash ?? saved ?? (/^th\b/i.test(navigator.language) ? 'th' : 'en'));
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
 })();
 </script>
