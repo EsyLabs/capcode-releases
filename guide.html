@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,12 +44,12 @@
   <div class="top">
     <a class="brand" href="./"><img src="logo.svg" alt="CAP CODE"><b>CAP CODE</b></a>
     <div class="lang" role="group" aria-label="ภาษา / Language">
-      <button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button><button type="button" data-lang="en" aria-pressed="true">English</button>
     </div>
   </div>
 
 <!-- ============================== ภาษาไทย ============================== -->
-<article lang="th" id="th">
+<article lang="th" id="th" hidden>
   <h1>คู่มือติดตั้งและเริ่มใช้ CAP CODE</h1>
   <p class="lede">อ่านทีละขั้นได้เลย ทุกข้อความเตือนที่อาจเจอ มีบอกไว้ว่าหมายถึงอะไรและต้องกดตรงไหน — ไม่ต้องกังวล</p>
   <nav class="toc" aria-label="สารบัญ"><b>ในหน้านี้</b><ol>
@@ -191,7 +191,7 @@
 </article>
 
 <!-- ============================== English ============================== -->
-<article lang="en" id="en" hidden>
+<article lang="en" id="en">
   <h1>Install and start using CAP CODE</h1>
   <p class="lede">Follow it step by step. Every warning you may see is listed with what it means and what to click — nothing to worry about.</p>
   <nav class="toc" aria-label="Contents"><b>On this page</b><ol>
@@ -332,6 +332,7 @@
 (() => {
   const set = (l) => {
     document.documentElement.lang = l;
+    const home = document.querySelector('a.brand'); if (home) home.href = l === 'th' ? 'th.html' : './';
     document.getElementById('th').hidden = l !== 'th'; document.getElementById('en').hidden = l !== 'en';
     document.querySelectorAll('footer [lang]').forEach(s => { s.hidden = s.lang !== l; });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
@@ -340,7 +341,7 @@
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('capcode.guide.lang'); } catch {}
   const hash = location.hash.startsWith('#en') ? 'en' : location.hash.startsWith('#th') ? 'th' : null;
-  set(q === 'en' || q === 'th' ? q : hash ?? saved ?? (/^th\b/i.test(navigator.language) ? 'th' : 'en'));
+  set(q === 'en' || q === 'th' ? q : hash ?? saved ?? 'en');
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
 })();
 </script>
