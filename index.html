@@ -83,6 +83,17 @@
   .nb { white-space: nowrap; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { .detect.wait .dot { animation: none; } }
+  .show { margin-top: 34px; }
+  .show .main, .show .grid a { display: block; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s, border-color .18s; }
+  .show .main:hover, .show .grid a:hover { transform: translateY(-2px); border-color: var(--green); }
+  .show .bar { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .show .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .show img { display: block; width: 100%; height: auto; }
+  .show .cap { padding: 10px 14px 12px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .show .cap b { display: block; color: var(--ink); font-size: 14.5px; }
+  .show .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .show .grid img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  @media (max-width: 560px) { .show .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -106,6 +117,19 @@
       <p class="chip-help"><a href="guide.html">คู่มือติดตั้งอย่างละเอียด — ไทย / English</a> · ทุกข้อความที่อาจเจอ และต้องกดตรงไหน</p>
     </div>
   </header>
+
+  <section class="show" aria-labelledby="show-h">
+    <h2 id="show-h">หน้าตาโปรแกรมจริง</h2>
+    <p class="sub">ภาพจากแอป CAP CODE (ไม่ได้ตกแต่ง) · กดที่ภาพเพื่อดูขนาดเต็ม</p>
+    <a class="main" href="shots/command.jpg"><div class="bar"><i></i><i></i><i></i></div>
+      <img src="shots/command.jpg" width="1600" height="1000" alt="หน้าศูนย์ควบคุม: AI 4 ตัวพร้อมใช้ โควต้าที่เหลือ และงานที่รอคุณ">
+      <div class="cap"><b>ศูนย์ควบคุม: เห็นทุกอย่างในหน้าเดียว</b>AI ตัวไหนพร้อม โควต้าเหลือเท่าไร งานไหนรอคุณ เตือนก่อนโควต้าหมดและส่งงานต่อให้ AI ตัวอื่น</div></a>
+    <div class="grid">
+      <a href="shots/newtask.jpg"><img src="shots/newtask.jpg" width="1600" height="1000" loading="lazy" alt="ฟอร์มสั่งงานใหม่ภาษาไทย"><div class="cap"><b>สั่งงานเหมือนคุยกับคน</b>พิมพ์ภาษาไทย ระบบแนะนำ AI ที่เหมาะพร้อมเหตุผล</div></a>
+      <a href="shots/optimize.jpg"><img src="shots/optimize.jpg" width="1600" height="1000" loading="lazy" alt="หน้า Nitro กราฟเปรียบเทียบเปิดและปิด"><div class="cap"><b>⚡ Nitro วัดผลให้ดู</b>กราฟเปิด vs ปิด แยกตามโปรเจกต์</div></a>
+      <a href="shots/mobile.jpg"><img src="shots/mobile.jpg" width="780" height="1100" loading="lazy" style="object-position:center top" alt="CAP CODE บนมือถือ"><div class="cap"><b>สั่งงานจากมือถือ</b>จับคู่ด้วย QR ครั้งเดียว ดูและสั่งงานต่อได้</div></a>
+    </div>
+  </section>
 
   <section aria-labelledby="first-h">
     <h2 id="first-h">เปิดครั้งแรก: ระบบจะเตือน ให้กดอนุญาตครั้งเดียว</h2>
